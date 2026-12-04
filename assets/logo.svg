@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="agy-escalate logo">
+  <rect x="14" y="14" width="100" height="100" rx="22" fill="#0F172A" stroke="#A855F7" stroke-width="4"/>
+  <path d="M40 88 L64 66 L88 88" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 67 L64 45 L88 67" fill="none" stroke="#A855F7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 46 L64 28 L84 46" fill="none" stroke="#F59E0B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "name": "agy-escalate",
+  "displayName": "Antigravity Effort Escalation",
+  "version": "1.0.0",
+  "description": "Escalate reasoning effort on demand via ephemeral read-only headless agy runs (inline) or high-effort sibling Web UI threads (thread) with config-driven presets and zero settings.json mutation.",
+  "author": {
+    "name": "sudravirodhin",
+    "url": "https://github.com/sudravirodhin"
+  },
+  "homepage": "https://github.com/sudravirodhin/agy-escalate",
+  "repository": "https://github.com/sudravirodhin/agy-escalate",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Escalate this architecture review inline using a higher-reasoning model",
+    "Spin up a read-only high-effort sibling thread to root-cause this bug",
+    "Initialize and check my personal escalate model presets"
+  ]
+}
