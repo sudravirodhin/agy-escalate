@@ -1,7 +1,7 @@
 {
   "name": "agy-escalate",
   "displayName": "Antigravity Effort Escalation",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Escalate reasoning effort on demand via ephemeral read-only headless agy runs (inline) or high-effort sibling Web UI threads (thread) with config-driven presets and zero settings.json mutation.",
   "author": {
     "name": "sudravirodhin",

@@ -1,0 +1,14 @@
+{
+  "name": "agy-escalate",
+  "version": "2.0.0",
+  "description": "Zero-dependency Node.js ESM CLI and Antigravity skill for ephemeral inline/thread reasoning effort escalation.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "cache:refresh": "node tools/refresh_cache.mjs"
+  }
+}

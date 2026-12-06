@@ -9,7 +9,7 @@ description: >-
 
 # On-Demand Effort Escalation (`/escalate`)
 
-Escalate a single turn or spin up a high-effort sibling thread via [escalate.py](./scripts/escalate.py) without modifying `~/.gemini/antigravity-cli/settings.json`.
+Escalate a single turn or spin up a high-effort sibling thread via [escalate.mjs](./scripts/escalate.mjs) without modifying `~/.gemini/antigravity-cli/settings.json`.
 
 ## 1. When to Use Which Mode
 
@@ -22,19 +22,19 @@ Choose **`inline`** when you want deeper reasoning folded right back into this t
 
 ## 2. Models & User-Defined Presets
 
-`escalate.py` does not hardcode provider model IDs. Discover available model IDs on your workstation with `agy models`, then either:
+`escalate.mjs` does not hardcode provider model IDs. Discover available model IDs on your workstation with `agy models`, then either:
 
 1. **Pass `--model <model-id>` directly** (zero config required), or
 2. **Initialize personal presets** at `~/.config/agy-escalate/presets.json` (override with `AGY_ESCALATE_CONFIG` or `--config`):
 
 ```bash
 # Create starter template at ~/.config/agy-escalate/presets.json
-# (Use `python` on Windows instead of `python3`; for plugin installs use
-#  ~/.gemini/config/plugins/agy-escalate/skills/escalate/scripts/escalate.py)
-python3 ~/.gemini/config/skills/escalate/scripts/escalate.py init-config
+# (Invoke identically via `node` across POSIX and Windows; for plugin installs use
+#  ~/.gemini/config/plugins/agy-escalate/skills/escalate/scripts/escalate.mjs)
+node ~/.gemini/config/skills/escalate/scripts/escalate.mjs init-config
 
 # Populate model_id values from `agy models`, then verify configured presets
-python3 ~/.gemini/config/skills/escalate/scripts/escalate.py presets
+node ~/.gemini/config/skills/escalate/scripts/escalate.mjs presets
 ```
 
 Each preset entry supports:
@@ -42,7 +42,7 @@ Each preset entry supports:
 - `model_id`: exact model ID from `agy models`
 - `modes`: `["inline", "thread"]` (or `["inline"]` for presets that pass ephemeral `--settings`)
 - `settings`: optional JSON object passed via `agy --settings` for `inline` mode only (`null` for standard single-model presets)
-- `description`: brief purpose shown by `escalate.py presets`
+- `description`: brief purpose shown by `escalate.mjs presets`
 
 ## 3. Invocation Recipes
 
@@ -50,31 +50,31 @@ Each preset entry supports:
 
 ```bash
 # Zero-config direct model invocation
-python3 ~/.gemini/config/skills/escalate/scripts/escalate.py inline \
+node ~/.gemini/config/skills/escalate/scripts/escalate.mjs inline \
   --model "<model-id-from-agy-models>" \
   --label "Frontier Reasoning" \
   --prompt "Review the proposed auth session transition for race conditions and missing edge cases."
 
 # Using your configured default_preset (or --preset <name>) with a transcript pointer
-python3 ~/.gemini/config/skills/escalate/scripts/escalate.py inline \
+node ~/.gemini/config/skills/escalate/scripts/escalate.mjs inline \
   --preset deep \
   --include-transcript \
   --prompt "Audit the full remediation plan against AGENTS.md and identify any blind spots."
 
 # Ephemeral --settings override for multi-phase or custom configs (inline only)
-python3 ~/.gemini/config/skills/escalate/scripts/escalate.py inline \
+node ~/.gemini/config/skills/escalate/scripts/escalate.mjs inline \
   --model "<model-id-from-agy-models>" \
   --settings-json '{"reasoningEffort":"high"}' \
   --prompt "Map all callers of AuthSessionStore and outline a safe cache-invalidation refactor plan."
 
 # Multi-line brief via file (recommended when passing file lists or constraints;
 # on Windows pass a scratch file path such as $env:TEMP\escalate_brief.md)
-python3 ~/.gemini/config/skills/escalate/scripts/escalate.py inline \
+node ~/.gemini/config/skills/escalate/scripts/escalate.mjs inline \
   --preset frontier \
   --prompt-file ./scratch/escalate_brief.md
 
 # Zero-quota dry-run preview
-python3 ~/.gemini/config/skills/escalate/scripts/escalate.py inline \
+node ~/.gemini/config/skills/escalate/scripts/escalate.mjs inline \
   --model example-reasoning-model \
   --include-transcript \
   --prompt "Smoke test" \
@@ -90,25 +90,25 @@ Useful optional flags on `inline`:
 
 ```bash
 # Default: read-only handoff in the current project using direct --model
-python3 ~/.gemini/config/skills/escalate/scripts/escalate.py thread \
+node ~/.gemini/config/skills/escalate/scripts/escalate.mjs thread \
   --model "<model-id-from-agy-models>" \
   --prompt "Root-cause the connection pool lock regression and propose a fix branch plan."
 
 # Using a configured preset, pinned with a custom title
-python3 ~/.gemini/config/skills/escalate/scripts/escalate.py thread \
+node ~/.gemini/config/skills/escalate/scripts/escalate.mjs thread \
   --preset frontier \
   --title "[Deep Review] Database Migration Rollback Design" \
   --pin \
   --prompt-file ./scratch/escalate_brief.md
 
 # Direct-execution handoff (only when the operator explicitly wants the new thread to start editing immediately)
-python3 ~/.gemini/config/skills/escalate/scripts/escalate.py thread \
+node ~/.gemini/config/skills/escalate/scripts/escalate.mjs thread \
   --preset deep \
   --execute \
   --prompt "Implement the approved fix on branch fix/123-slug and run the test suite."
 
 # Zero-quota dry-run preview of the CreateConversation JSON payload
-python3 ~/.gemini/config/skills/escalate/scripts/escalate.py thread \
+node ~/.gemini/config/skills/escalate/scripts/escalate.mjs thread \
   --model example-reasoning-model \
   --prompt "Smoke test" \
   --dry-run
@@ -125,8 +125,8 @@ Keep escalation prompts tight and high-signal:
 ## 5. Hard Guardrails
 
 - **Never mutate `~/.gemini/antigravity-cli/settings.json`:** `/escalate` must remain strictly ephemeral per invocation or per spawned thread.
-- **Keep `inline` strictly read-only:** `escalate.py inline` enforces `--mode plan` and never passes `--dangerously-skip-permissions`.
-- **Sandbox execution rule:** Dry-runs (`--dry-run`), `init-config`, and `presets` run inside the sandbox. Live `inline` (`agy -p`) and live `thread` (`http://$ANTIGRAVITY_LS_ADDRESS/...`) calls require running outside a restricted terminal sandbox (`BypassSandbox: true`); elevate **only** that single `escalate.py` command and never chain it with other commands.
+- **Keep `inline` strictly read-only:** `escalate.mjs inline` enforces `--mode plan` and never passes `--dangerously-skip-permissions`.
+- **Sandbox execution rule:** Dry-runs (`--dry-run`), `init-config`, and `presets` run inside the sandbox. Live `inline` (`agy -p`) and live `thread` (`http://$ANTIGRAVITY_LS_ADDRESS/...`) calls require running outside a restricted terminal sandbox (`BypassSandbox: true`); elevate **only** that single `escalate.mjs` command and never chain it with other commands.
 - **Read-only thread default:** Leave `--execute` off unless the user explicitly instructs the spawned thread to begin editing or running commands without pausing for review.
 - **Quota discipline:** High-reasoning and frontier models burn significantly more quota than daily-driver models. Scope briefs tightly and avoid `--include-transcript` when a focused 10-line summary is enough.
 - **Human-readable reporting:** In your final response to the user, report human-readable model labels rather than raw internal model IDs when a label is configured.
